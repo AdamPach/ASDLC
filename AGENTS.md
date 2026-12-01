@@ -31,7 +31,7 @@ Applies whenever ASDLC.md is created or changed.
 Applies whenever a skill in `skills/` is created, moved, or installed.
 
 - Always: each skill lives at `skills/<group>/<skill-name>/`, and the folder name equals the skill's `name:` field.
-- Group folders exist only in this repository. When a skill is installed, copy its folder flat into the target `skills/` folder, because Claude Code discovers skills only one level deep.
+- Group folders exist only in this repository. When a skill is installed, copy its folder flat into the folder where the harness discovers skills, because harnesses discover skills only one level deep.
 - Groups:
   - `feature/`: skills that take a feature from product request to implementation plan.
   - `lifecycle-updates/`: skills AI invokes automatically to keep documents current during the lifecycle.
