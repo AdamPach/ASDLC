@@ -1,34 +1,35 @@
 ---
 name: feature-plan
 metadata:
-  version: "0.0.3"
-description: "Turn a feature document into an implementation plan and ordered work items through a developer interview grounded in code facts."
+  version: "0.0.2"
+description: "Create or replan a feature's PLAN.md and ordered work items from its FEATURE.md through an interview with the user grounded in code facts. PLAN.md tracks which work items are done and which implementation decisions apply."
 disable-model-invocation: true
 ---
 
 # Goal
 
-Turn a feature document into an implementation plan and ordered work items. The developer makes every implementation decision; business requirements never change.
+Turn a feature's `FEATURE.md` into `PLAN.md` and ordered work items. The user makes every implementation decision; business requirements never change. `PLAN.md` holds the feature's implementation state: which work items are done and which decisions apply.
 
 # Terminology
 
-- **Feature document:** `feature.md` in the request folder: the feature's business description (purpose and scope, users and permissions, behavior, appearance, acceptance criteria); the source of business requirements.
-- **Request folder:** The `docs/features/NNN-short-request-name/` folder that holds the feature document.
+- **Feature folder:** `docs/features/<short-name>/`; holds `FEATURE.md`, the feature's business description and the source of business requirements.
 - **Code facts:** Current codebase state relevant to the feature or a decision: existing implementations of similar problems and what is used now, each with its file path.
 - **Implementation decision:** An agreed choice of how to implement the feature: where it fits in the codebase, which libraries it uses, how data and interfaces change.
-- **Work item:** One increment an AI agent implements and the developer reviews as one pull request; numbered from 01 in split order.
+- **Work item:** One increment an AI agent implements and the user reviews as one pull request; numbered from 01 in split order.
+- **Done work item:** A work item ticked in an existing `PLAN.md`.
 - **Split:** The ordered list of work items.
-- **Working product:** The project builds and starts; existing behavior and automated tests still work; the acceptance criteria of all completed work items pass.
-- **Acceptance criteria:** Observable outcomes the developer checks manually to verify a work item.
+- **Working product:** The project builds and starts; existing behavior and automated tests still work; the acceptance criteria of all work items implemented so far pass.
+- **Acceptance criteria:** Observable outcomes the user checks manually to verify a work item.
 
 # Procedure
 
-Every step: business gap or contradiction in the feature document, or a decision that would change a business requirement → report it, stop.
+Every step: business gap or contradiction in `FEATURE.md`, or a decision that would change a business requirement → report it, stop.
 
 ## 1. Start
 
-1. Read the feature document. Ask for its path when unclear.
-2. `implementation-plan.md` or `work-items/` exists in the request folder → report it, stop.
+1. Read `FEATURE.md`. Ask for the feature folder when unclear.
+2. `FEATURE.md` has a Status line → report its open questions; stop.
+3. `PLAN.md` exists in the feature folder → replan; apply Replan Rules throughout.
 
 ## 2. Explore
 
@@ -36,10 +37,10 @@ Every step: business gap or contradiction in the feature document, or a decision
 
 ## 3. Interview
 
-1. Run `interview` in Interview mode, one session:
+1. Run `interview` as one session:
    - Topic: the feature.
    - Perspective: architecture and integration, libraries and technology, data and interfaces.
-   - Context: the feature document and code facts.
+   - Context: `FEATURE.md`, code facts, and on replan, the existing `PLAN.md` and work items.
    - Question format: the decision question format below, for decision questions.
 2. Before each decision question, collect the code facts it needs.
    - No relevant code facts → collect research facts instead: patterns that fit the project's stack; search the web when the choice depends on current libraries, versions, or practices.
@@ -66,9 +67,9 @@ Show Code facts, or Research facts when step 2 found no relevant code facts.
 
 ## 4. Split
 
-1. Split the feature into work items per the split rules; record the reasoning for each work item boundary in the plan's Split section.
-2. Two or more splits meet the split rules and differ in scope or order → ask the developer in the decision question format.
-3. The split seems too long for one feature → explain why; the developer chooses to continue or stop.
+1. Split the feature into work items per the split rules; keep the reasoning for each work item boundary for the review.
+2. Two or more splits meet the split rules and differ in scope or order → ask the user in the decision question format.
+3. The split seems too long for one feature → explain why; the user chooses to continue or stop.
 
 Split rules:
 - **Vertical slice:** Default type. Adds user-observable behavior end to end, across every layer it needs.
@@ -76,19 +77,30 @@ Split rules:
 - **Size:** One primary behavior or enabler goal, its own acceptance criteria, one pull request, reviewable in one sitting (roughly under an hour). Fails a check → split it.
 - **Order:** Each work item continues from the previous ones, usually starting with the simplest complete path. Implementing work items in number order causes no dependency problems.
 - **Working product:** Every work item leaves a working product and may expose its behavior. No feature flags, hidden entry points, or similar mechanisms.
-- **Coverage:** Assign every behavior, business rule, permission, appearance requirement, and feature acceptance criterion in the feature document to a work item, and every implementation decision to the work items that apply it. Plan nothing the feature document does not require; changes to existing code count when a required behavior needs them.
+- **Coverage:** Assign every behavior, business rule, permission, appearance requirement, and feature acceptance criterion in `FEATURE.md` to a work item, and every implementation decision to the work items that apply it. Plan nothing `FEATURE.md` does not require; changes to existing code count when a required behavior needs them.
 - **Complexity:** Rate each work item Small, Medium, or Large by implementation demand (difficulty and amount of change) to guide model choice.
 
 ## 5. Write
 
-1. Write to the request folder:
-   - `implementation-plan.md` from [templates/implementation-plan.md](templates/implementation-plan.md).
-   - One `work-items/NN-<short-name>.md` per work item from [templates/work-item.md](templates/work-item.md). Write each so an AI agent can implement it in a new session from it and its linked documents.
-2. Ask one review question: the preview shows the implementation plan; the question text lists the work item paths.
+1. Replan → delete the files of unticked work items.
+2. Write to the feature folder:
+   - `PLAN.md` per this skill's [PLAN.md](PLAN.md) template.
+   - One `work-items/NN-<short-name>.md` per new work item per this skill's [WORK-ITEM.md](WORK-ITEM.md) template. Write each so an AI agent can implement it in a new session from it and its linked documents.
+3. Show the reasoning for each work item boundary in chat. Ask one review question: the preview shows `PLAN.md`; the question text lists the work item paths.
    - Like it → Report.
    - Wording change → edit, ask again.
    - Decision or split change → return to Interview or Split; rewrite the affected files; ask again.
 
 ## 6. Report
 
-1. Report the saved paths; recommend pushing the feature document, implementation plan, and work items to the issue tracker before implementation.
+1. Report the saved paths.
+
+# Replan Rules
+
+Apply when the feature folder already holds `PLAN.md`.
+
+- Done work items and their files never change.
+- Interview only about: requirements no existing work item covers, existing decisions `FEATURE.md` now contradicts, and existing decisions the user asks to revisit. Other existing decisions carry over unchanged.
+- A changed decision that done work items implement → rework that behavior in new work items.
+- Split the remaining work again, replacing unticked work items; number new work items after the last done work item. Code that unticked work items partly implemented counts as code facts.
+- Coverage: done and new work items together cover `FEATURE.md`.
