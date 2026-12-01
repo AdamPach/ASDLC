@@ -2,15 +2,19 @@
 
 ## How to Use ASDLC
 
-- At the start of every session: invoke `handoff` with event Resume.
-- During implementation: invoke `handoff` at each moment the Skill Map lists for it.
+- When working on a feature: read its documents in its folder under `docs/features/`, listed in the Document Map.
+- When a feature's `FEATURE.md` has a Status line: the feature is not ready; its Open Questions are unresolved.
+- When a work item's implementation is finished and automated tests pass: tick it in `PLAN.md`; remove its Stopped note.
+- When a session stops before then: write one indented note under the work item in `PLAN.md`: `Stopped: <where>; <why>`, including blockers waiting on the user. Replace an existing note.
 
 ## Document Map
 
-- `HANDOFF.md` (project root, not committed): short-term memory of where the active feature's implementation stands. Each checkout, including each worktree, has its own copy or none.
-- `docs/ISSUE-TRACKING.md` (committed, optional): how the project stores, loads, and links feature documents in its issue tracker.
-- `docs/features/` (not committed): one `NNN-short-request-name/` folder per feature, holding its `feature.md`, `implementation-plan.md`, and `work-items/`; the source of the implementation documents when the project has no `docs/ISSUE-TRACKING.md`.
+- `docs/features/` (not committed): one `<short-name>/` folder per feature, holding:
+  - `FEATURE.md`: the feature's business description; the source of its requirements.
+  - `references/`: files `FEATURE.md` links.
+  - `PLAN.md`: the work item checklist, ticked when done, and the implementation decisions.
+  - `work-items/`: one implementation instruction file per work item.
 
 ## Skill Map
 
-- `handoff`: starts, resumes, or records the active feature's implementation state in `HANDOFF.md`. Invoke it at session start (Resume), when implementation of a feature starts (Start), and when a work item is implemented or accepted, or the developer asks for the next work item (Record).
+- No skill is invoked by AI.
