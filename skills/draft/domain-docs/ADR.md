@@ -1,11 +1,6 @@
 # ADR
 
-Applies when writing an ADR in `docs/adr/` or the ADR map `docs/ADRS.md`.
-
-## Files
-
-- ADRs: `docs/adr/YYYY-MM-DD-<short-name>.md`; the date is the creation date.
-- ADR map: `docs/ADRS.md`, created with the first ADR; lists every Proposed and Accepted ADR.
+Applies when judging whether a decision needs an ADR, or when writing an ADR or the ADR map.
 
 ## When to Create
 
@@ -19,7 +14,7 @@ Offer an ADR only when all three hold; the developer decides:
 ```markdown
 # <The decision, stated as an active sentence>
 
-Status: <Proposed | Accepted | Superseded>
+Status: <Planned | Accepted | Superseded>
 Summary: <One sentence: what was decided and the problem it solves.>
 Scope: <Area names from docs/areas/, or code paths, this decision governs.>
 Depends on: <Links to the ADRs this decision relies on.>
@@ -52,21 +47,22 @@ Superseded by: <Link to the ADR that replaces this one.>
 
 ## Status
 
-- Decision requires implementation → create it `Proposed`; set `Accepted` when the implementation is done.
-- Decision requires no implementation → create it `Accepted` once the developer confirms it.
-- Proposed → any part may change. Decision dropped before implementation → delete the ADR.
-- Accepted → only `Status` and `Superseded by` change.
-- Decision changes any part of an Accepted ADR → a new ADR states the full current decision and links the old one in `Supersedes`; the old one gets `Status: Superseded` and `Superseded by`.
-- ADR superseded → check each ADR whose `Depends on` links it; its decision no longer holds → supersede it too.
+- `Planned`: decided; the code does not follow it yet. `Accepted`: in force. `Superseded`: replaced by another ADR.
+- Developer accepts the ADR → create it `Planned`. Decision needs no implementation or is already implemented → create it `Accepted`.
+- Planned → edit any part in place; move a replaced choice to `Rejected options` with the reason.
+- Planned decision implemented → set `Accepted`.
+- Accepted → only `Status` and `Superseded by` change. Decision changes → a new ADR states the full current decision and links the old one in `Supersedes`.
+- ADR becomes or is created `Accepted` → set each ADR in its `Supersedes` to `Superseded` and fill `Superseded by`; until then the old ADR stays `Accepted`.
+- ADR superseded → check each ADR whose `Depends on` links it; its decision no longer holds → change it too, per its status.
 
 ## ADR Map
 
 ```markdown
 # Decisions
 
-- [<ADR title>](adr/<file>.md) (<Proposed | Accepted>): <Summary, copied from the ADR.>
+- [<ADR title>](adr/<file>.md) <(Planned), only while the ADR is Planned>: <Summary, copied from the ADR.>
   Read when: <The tasks that must follow this decision.>
 ```
 
-- Entries copy the ADR's title, `Status`, and `Summary`; `Read when` exists only in the map. Sort entries alphabetically by title.
-- Update the map in the same change that creates an ADR or changes its `Status` or `Summary`. `Read when` may change whenever the tasks it names change. ADR superseded or deleted → remove its entry.
+- Create the map with the first ADR. Entries copy the ADR's title and `Summary`; `Read when` exists only in the map. Sort entries alphabetically by title.
+- Update the map in the same change that creates an ADR or changes its title, `Status`, or `Summary`; ADR superseded → remove its entry. `Read when` may change whenever the tasks it names change.
