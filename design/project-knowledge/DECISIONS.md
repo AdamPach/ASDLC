@@ -1,17 +1,16 @@
 # Project Knowledge Decisions
 
-Applies to: steps 7–10 of `FUTURE-STEPS.md`. Holds settled decisions until the step named in an item is done; that step moves the item to its final place and removes it here.
+Applies to: steps 7, 9, and 10 of `FUTURE-STEPS.md`. Holds settled decisions until the step named in an item is done; that step moves the item to its final place and removes it here.
 
 - **Locations** (final place: steps 7, 10; glossary and ADR locations are in `skills/draft/domain-docs/`):
   - Area documents: `docs/areas/<area>.md`.
   - Names: lowercase, hyphenated.
 - **Index** (final place: steps 7, 10): [INDEX.md](INDEX.md). AI finds project knowledge through maps it maintains: `docs/AREAS.md` lists every area document with its `Read when` and `Scope`; `docs/ADRS.md` and `docs/GLOSSARY-MAP.md` are defined in `domain-docs`. `ASDLC.md` gets one Document Map entry each for `docs/GLOSSARY.md`, `docs/AREAS.md`, and `docs/ADRS.md`.
 - **Conversion** (final place: step 7): the area skill may convert an existing project document into an area document.
-- **ADR status** (final place: steps 9, 10; the full rules are in `domain-docs`):
+- **ADR status** (final place: step 10; the full rules are in `domain-docs`):
   - When a decision is made and requires implementation: its ADR is Planned; the code does not follow it yet. A Planned ADR may change in place.
   - When a Planned ADR's decision is implemented, or a decision requires no implementation: its ADR is Accepted. An Accepted ADR never changes except its status lines.
   - When an ADR that replaces an Accepted ADR becomes Accepted: the replaced ADR becomes Superseded.
-  - When a plan implements a Planned ADR: the work item that completes the implementation holds the instruction to update the ADR's status.
 - **Area document definition** (final place: step 7):
   - Always: an area document describes how one part of the project works now. Its readers are AI and developers.
   - Always: its `Scope` names the code paths it covers. Scopes may overlap; each fact lives in exactly one area document, and the others link to it.

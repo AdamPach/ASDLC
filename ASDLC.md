@@ -17,4 +17,4 @@
 
 ## Skill Map
 
-- No skill is invoked by AI.
+- `domain-docs`: writes the project's glossary (`docs/GLOSSARY.md`) and ADRs (`docs/adr/`) and checks terms and decisions against them. Invoke it when a work item or the user asks to record or change a term, a decision, or an ADR's status.

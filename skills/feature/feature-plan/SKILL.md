@@ -1,19 +1,19 @@
 ---
 name: feature-plan
 metadata:
-  version: "0.0.2"
-description: "Create or replan a feature's PLAN.md and ordered work items from its FEATURE.md through an interview with the user grounded in code facts. PLAN.md tracks which work items are done and which implementation decisions apply."
+  version: "0.1.0"
+description: "Create or replan a feature's PLAN.md and ordered work items from its FEATURE.md through an interview with the user grounded in code facts; record qualifying decisions as ADRs and domain terms in the project's glossary. PLAN.md tracks which work items are done and which implementation decisions apply."
 disable-model-invocation: true
 ---
 
 # Goal
 
-Turn a feature's `FEATURE.md` into `PLAN.md` and ordered work items. The user makes every implementation decision; business requirements never change. `PLAN.md` holds the feature's implementation state: which work items are done and which decisions apply.
+Turn a feature's `FEATURE.md` into `PLAN.md` and ordered work items. The user makes every implementation decision; business requirements never change. `PLAN.md` holds the feature's implementation state: which work items are done and which decisions apply. Decisions that qualify are recorded as ADRs, domain terms in the project's glossary.
 
 # Terminology
 
 - **Feature folder:** `docs/features/<short-name>/`; holds `FEATURE.md`, the feature's business description and the source of business requirements.
-- **Code facts:** Current codebase state relevant to the feature or a decision: existing implementations of similar problems and what is used now, each with its file path.
+- **Code facts:** Current codebase state relevant to the feature or a decision: existing implementations of similar problems, what is used now, and the ADRs that apply, each with its file path.
 - **Implementation decision:** An agreed choice of how to implement the feature: where it fits in the codebase, which libraries it uses, how data and interfaces change.
 - **Work item:** One increment an AI agent implements and the user reviews as one pull request; numbered from 01 in split order.
 - **Done work item:** A work item ticked in an existing `PLAN.md`.
@@ -37,13 +37,14 @@ Every step: business gap or contradiction in `FEATURE.md`, or a decision that wo
 
 ## 3. Interview
 
-1. Run `interview` as one session:
+1. Run `interview-with-docs` as one session:
    - Topic: the feature.
    - Perspective: architecture and integration, libraries and technology, data and interfaces.
-   - Context: `FEATURE.md`, code facts, and on replan, the existing `PLAN.md` and work items.
+   - Context: `FEATURE.md`, code facts, and on replan, the existing `PLAN.md`, the ADRs it links, and work items.
    - Question format: the decision question format below, for decision questions.
+   - Write scope: glossary and ADRs.
 2. Before each decision question, collect the code facts it needs.
-   - No relevant code facts → collect research facts instead: patterns that fit the project's stack; search the web when the choice depends on current libraries, versions, or practices.
+   - No relevant code facts other than ADRs → also collect research facts: patterns that fit the project's stack; search the web when the choice depends on current libraries, versions, or practices.
 3. Put a recommended option first only when the facts support it.
 4. Use the confirmed session's decisions as the implementation decisions.
 
@@ -63,7 +64,7 @@ Options (2–3):
 Free text: the tool's built-in input
 ```
 
-Show Code facts, or Research facts when step 2 found no relevant code facts.
+Show the facts step 2 collected; omit an empty list.
 
 ## 4. Split
 
@@ -78,6 +79,7 @@ Split rules:
 - **Order:** Each work item continues from the previous ones, usually starting with the simplest complete path. Implementing work items in number order causes no dependency problems.
 - **Working product:** Every work item leaves a working product and may expose its behavior. No feature flags, hidden entry points, or similar mechanisms.
 - **Coverage:** Assign every behavior, business rule, permission, appearance requirement, and feature acceptance criterion in `FEATURE.md` to a work item, and every implementation decision to the work items that apply it. Plan nothing `FEATURE.md` does not require; changes to existing code count when a required behavior needs them.
+- **ADR completion:** For each Planned ADR the plan implements, the work item that completes the implementation sets the ADR to Accepted. The plan leaves part of it unimplemented → no work item does.
 - **Complexity:** Rate each work item Small, Medium, or Large by implementation demand (difficulty and amount of change) to guide model choice.
 
 ## 5. Write
@@ -93,7 +95,7 @@ Split rules:
 
 ## 6. Report
 
-1. Report the saved paths.
+1. Report the saved paths, including the changed ADR and glossary files.
 
 # Replan Rules
 

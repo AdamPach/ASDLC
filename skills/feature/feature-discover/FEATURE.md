@@ -33,5 +33,5 @@ Affects: <links to affected sections>
 - Omit Appearance when appearance is not covered. Add a section only for content that fits no other.
 - State each requirement once, as confirmed behavior. Undecided behavior → link its open question.
 - Requirements from reference files → restate them. Link a reference file only where it shows what prose cannot or holds further detail.
-- Write plain business language for nontechnical readers: short sentences, consistent terms, no technical choices.
+- Write plain business language for nontechnical readers: short sentences, glossary terms for domain concepts, no technical choices.
 - Update → replace superseded decisions; remove resolved open questions.
