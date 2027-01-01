@@ -12,10 +12,11 @@ Feature: [FEATURE.md](../FEATURE.md) · Plan: [PLAN.md](../PLAN.md)
 <Feature behavior and business rules it implements. Enabler: what it prepares and for which work items.>
 
 ## Implementation details
-<What to change and where. Cite the decisions it applies (D<n>); link their ADRs.>
+<What to change and where. Cite the decisions it applies (D<n>); link their ADRs and the area documents the work needs.>
 
 ## Documentation updates
-- Once automated tests pass, before ticking this work item: run `domain-docs` to set [<ADR title>](../../../adr/<file>.md) to Accepted.
+Once automated tests pass, before ticking this work item:
+- <Document, linked when it exists>: <what to update and why>. <How, when a skill maintains it: run `<skill>`.>
 
 ## Not included
 <Related behavior left for later work items, or None.>
@@ -25,4 +26,4 @@ Feature: [FEATURE.md](../FEATURE.md) · Plan: [PLAN.md](../PLAN.md)
 ```
 
 - State, type, and complexity live only in `PLAN.md`.
-- Documentation updates: one line per ADR whose implementation this work item completes; none → omit the section.
+- Documentation updates: one line per document the split assigns to this work item; ADR → `domain-docs`, area document → `area-docs`; none → omit the section.

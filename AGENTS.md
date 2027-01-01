@@ -23,7 +23,7 @@ Applies whenever ASDLC.md is created or changed.
 - Contains only:
   - a short guide on how to use ASDLC,
   - a document map (where project knowledge is stored),
-  - a skill map (what each skill does and when AI should invoke it). Lists only skills AI can invoke; skills only the developer invokes are excluded.
+  - a skill map (what each skill does and when AI should invoke it). Lists only skills AI can invoke; skills that only the developer or only other skills invoke are excluded.
 - Project-agnostic: no references to this repository or its history.
 
 ## Skills Folder
@@ -34,6 +34,7 @@ Applies whenever a skill in `skills/` is created, moved, or installed.
 - Group folders exist only in this repository. When a skill is installed, copy its folder flat into the folder where the harness discovers skills, because harnesses discover skills only one level deep.
 - Groups:
   - `feature/`: skills that take a feature from product request to implementation plan.
+  - `docs/`: skills that maintain the project's glossary, ADRs, and area documents.
   - `shared/`: skills other skills use as building blocks.
   - `draft/`: unfinished skills of any group.
 - When a skill is created: place it in `draft/`.

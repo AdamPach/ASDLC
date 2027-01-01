@@ -1,8 +1,9 @@
 ---
 name: interview-with-docs
 metadata:
-  version: "0.0.1"
+  version: "0.0.2"
 description: "Interview the user about a topic, challenge the answers against the project's glossary and ADRs, and record the resulting terms and decisions in them. Use when an interview's result should be recorded in the glossary, the ADRs, or both."
+disable-model-invocation: true
 ---
 
 # Inputs
